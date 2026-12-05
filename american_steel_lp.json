@@ -1,0 +1,592 @@
+{
+  "title": "Планирование выпуска, запасов и поставок стали на квартал",
+  "source_url": "https://twiki.esc.auckland.ac.nz/do/view/OpsRes/AmericanSteelPlanningProblem",
+  "provenance": "Сеть, месячные мощности, спрос, тарифы и договорные объёмы взяты из учебного кейса American Steel Planning Problem Университета Окленда. Календарь на 36 периодов, сроки выдачи заказов внутри месяца и правила распределения мощностей составляют постановку этого проекта.",
+  "mills": [
+    "Youngstown",
+    "Pittsburgh"
+  ],
+  "regional_warehouses": [
+    "Cincinnati",
+    "Kansas City",
+    "Chicago"
+  ],
+  "customer_warehouses": [
+    "Albany",
+    "Houston",
+    "Tempe",
+    "Gary"
+  ],
+  "monthly_source_data": {
+    "April": {
+      "mill_capacity_t": {
+        "Youngstown": 10000,
+        "Pittsburgh": 15000
+      },
+      "demand_t": {
+        "Albany": 3000,
+        "Houston": 7000,
+        "Tempe": 4000,
+        "Gary": 5000
+      }
+    },
+    "May": {
+      "mill_capacity_t": {
+        "Youngstown": 5000,
+        "Pittsburgh": 15000
+      },
+      "demand_t": {
+        "Albany": 2000,
+        "Houston": 5000,
+        "Tempe": 1000,
+        "Gary": 6000
+      }
+    },
+    "June": {
+      "mill_capacity_t": {
+        "Youngstown": 10000,
+        "Pittsburgh": 15000
+      },
+      "demand_t": {
+        "Albany": 4000,
+        "Houston": 6000,
+        "Tempe": 3000,
+        "Gary": 7000
+      }
+    }
+  },
+  "holding_usd_per_1000t_month": {
+    "Youngstown": 25,
+    "Pittsburgh": 25,
+    "Cincinnati": 10,
+    "Kansas City": 10,
+    "Chicago": 10,
+    "Albany": 25,
+    "Houston": 25,
+    "Tempe": 25,
+    "Gary": 25
+  },
+  "june_shipping_surcharge": {
+    "origin": "Kansas City",
+    "multiplier": 1.05
+  },
+  "routes": [
+    {
+      "origin": "Youngstown",
+      "destination": "Albany",
+      "shipping_usd_per_1000t": 500,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 1000
+    },
+    {
+      "origin": "Youngstown",
+      "destination": "Cincinnati",
+      "shipping_usd_per_1000t": 350,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 3000
+    },
+    {
+      "origin": "Youngstown",
+      "destination": "Kansas City",
+      "shipping_usd_per_1000t": 450,
+      "contract_min_t_month": 1000,
+      "capacity_t_month": 5000
+    },
+    {
+      "origin": "Youngstown",
+      "destination": "Chicago",
+      "shipping_usd_per_1000t": 375,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 5000
+    },
+    {
+      "origin": "Pittsburgh",
+      "destination": "Cincinnati",
+      "shipping_usd_per_1000t": 350,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 2000
+    },
+    {
+      "origin": "Pittsburgh",
+      "destination": "Kansas City",
+      "shipping_usd_per_1000t": 450,
+      "contract_min_t_month": 2000,
+      "capacity_t_month": 3000
+    },
+    {
+      "origin": "Pittsburgh",
+      "destination": "Chicago",
+      "shipping_usd_per_1000t": 400,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 4000
+    },
+    {
+      "origin": "Pittsburgh",
+      "destination": "Gary",
+      "shipping_usd_per_1000t": 450,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 2000
+    },
+    {
+      "origin": "Cincinnati",
+      "destination": "Albany",
+      "shipping_usd_per_1000t": 350,
+      "contract_min_t_month": 1000,
+      "capacity_t_month": 5000
+    },
+    {
+      "origin": "Cincinnati",
+      "destination": "Houston",
+      "shipping_usd_per_1000t": 550,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 6000
+    },
+    {
+      "origin": "Kansas City",
+      "destination": "Houston",
+      "shipping_usd_per_1000t": 375,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 4000
+    },
+    {
+      "origin": "Kansas City",
+      "destination": "Tempe",
+      "shipping_usd_per_1000t": 650,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 4000
+    },
+    {
+      "origin": "Chicago",
+      "destination": "Tempe",
+      "shipping_usd_per_1000t": 600,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 2000
+    },
+    {
+      "origin": "Chicago",
+      "destination": "Gary",
+      "shipping_usd_per_1000t": 120,
+      "contract_min_t_month": 0,
+      "capacity_t_month": 4000
+    }
+  ],
+  "calendar_rules": {
+    "periods_per_month": 12,
+    "delivery_dates_within_month": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "shares_of_monthly_demand": [
+      0.2,
+      0.25,
+      0.25,
+      0.3
+    ],
+    "initial_stock_t_each_node": 0,
+    "final_stock_t_each_node": 0,
+    "transit_periods": 0,
+    "capacity_rule": "За один период доступна 1/12 месячной мощности каждого завода и каждой дуги. Договорный минимум отгрузки действует за месяц в целом.",
+    "holding_rule": "За остаток в каждом узле на конец каждого периода начисляется 1/12 месячной ставки. Все ставки даны за 1000 тонн. В целевой функции учитываются только перевозки и хранение.",
+    "delivery_rule": "Каждый склад получателя выдаёт ровно требуемый объём в указанный период. Остатки переносятся между периодами, в том числе через границу месяца. Внутри периода допустимы производство, перевозка через промежуточный склад и выдача потребителю."
+  },
+  "periods": [
+    {
+      "period": 1,
+      "month": "April",
+      "period_in_month": 1,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 2,
+      "month": "April",
+      "period_in_month": 2,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 3,
+      "month": "April",
+      "period_in_month": 3,
+      "demand_t": {
+        "Albany": 600,
+        "Houston": 1400,
+        "Tempe": 800,
+        "Gary": 1000
+      }
+    },
+    {
+      "period": 4,
+      "month": "April",
+      "period_in_month": 4,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 5,
+      "month": "April",
+      "period_in_month": 5,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 6,
+      "month": "April",
+      "period_in_month": 6,
+      "demand_t": {
+        "Albany": 750,
+        "Houston": 1750,
+        "Tempe": 1000,
+        "Gary": 1250
+      }
+    },
+    {
+      "period": 7,
+      "month": "April",
+      "period_in_month": 7,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 8,
+      "month": "April",
+      "period_in_month": 8,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 9,
+      "month": "April",
+      "period_in_month": 9,
+      "demand_t": {
+        "Albany": 750,
+        "Houston": 1750,
+        "Tempe": 1000,
+        "Gary": 1250
+      }
+    },
+    {
+      "period": 10,
+      "month": "April",
+      "period_in_month": 10,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 11,
+      "month": "April",
+      "period_in_month": 11,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 12,
+      "month": "April",
+      "period_in_month": 12,
+      "demand_t": {
+        "Albany": 900,
+        "Houston": 2100,
+        "Tempe": 1200,
+        "Gary": 1500
+      }
+    },
+    {
+      "period": 13,
+      "month": "May",
+      "period_in_month": 1,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 14,
+      "month": "May",
+      "period_in_month": 2,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 15,
+      "month": "May",
+      "period_in_month": 3,
+      "demand_t": {
+        "Albany": 400,
+        "Houston": 1000,
+        "Tempe": 200,
+        "Gary": 1200
+      }
+    },
+    {
+      "period": 16,
+      "month": "May",
+      "period_in_month": 4,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 17,
+      "month": "May",
+      "period_in_month": 5,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 18,
+      "month": "May",
+      "period_in_month": 6,
+      "demand_t": {
+        "Albany": 500,
+        "Houston": 1250,
+        "Tempe": 250,
+        "Gary": 1500
+      }
+    },
+    {
+      "period": 19,
+      "month": "May",
+      "period_in_month": 7,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 20,
+      "month": "May",
+      "period_in_month": 8,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 21,
+      "month": "May",
+      "period_in_month": 9,
+      "demand_t": {
+        "Albany": 500,
+        "Houston": 1250,
+        "Tempe": 250,
+        "Gary": 1500
+      }
+    },
+    {
+      "period": 22,
+      "month": "May",
+      "period_in_month": 10,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 23,
+      "month": "May",
+      "period_in_month": 11,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 24,
+      "month": "May",
+      "period_in_month": 12,
+      "demand_t": {
+        "Albany": 600,
+        "Houston": 1500,
+        "Tempe": 300,
+        "Gary": 1800
+      }
+    },
+    {
+      "period": 25,
+      "month": "June",
+      "period_in_month": 1,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 26,
+      "month": "June",
+      "period_in_month": 2,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 27,
+      "month": "June",
+      "period_in_month": 3,
+      "demand_t": {
+        "Albany": 800,
+        "Houston": 1200,
+        "Tempe": 600,
+        "Gary": 1400
+      }
+    },
+    {
+      "period": 28,
+      "month": "June",
+      "period_in_month": 4,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 29,
+      "month": "June",
+      "period_in_month": 5,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 30,
+      "month": "June",
+      "period_in_month": 6,
+      "demand_t": {
+        "Albany": 1000,
+        "Houston": 1500,
+        "Tempe": 750,
+        "Gary": 1750
+      }
+    },
+    {
+      "period": 31,
+      "month": "June",
+      "period_in_month": 7,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 32,
+      "month": "June",
+      "period_in_month": 8,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 33,
+      "month": "June",
+      "period_in_month": 9,
+      "demand_t": {
+        "Albany": 1000,
+        "Houston": 1500,
+        "Tempe": 750,
+        "Gary": 1750
+      }
+    },
+    {
+      "period": 34,
+      "month": "June",
+      "period_in_month": 10,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 35,
+      "month": "June",
+      "period_in_month": 11,
+      "demand_t": {
+        "Albany": 0,
+        "Houston": 0,
+        "Tempe": 0,
+        "Gary": 0
+      }
+    },
+    {
+      "period": 36,
+      "month": "June",
+      "period_in_month": 12,
+      "demand_t": {
+        "Albany": 1200,
+        "Houston": 1800,
+        "Tempe": 900,
+        "Gary": 2100
+      }
+    }
+  ]
+}
